@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мониторинг АКБ</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+  <h1>Мониторинг АКБ</h1>
+
+  <div class="forms-container">
+    <div class="form-block">
+      <h2>Добавить устройство</h2>
+      <form id="device-form">
+        <label>Название</label>
+        <input type="text" id="device-name" placeholder="Введите название" required>
+
+        <label>Прошивка</label>
+        <input type="text" id="device-version" placeholder="Введите версию" required>
+
+        <label>Статус</label>
+        <select id="device-status">
+          <option>Вкл</option>
+          <option>Выкл</option>
+        </select>
+
+        <button type="submit">Добавить</button>
+      </form>
+    </div>
+
+    <div class="form-block">
+      <h2>Добавить аккумулятор</h2>
+      <form id="battery-form">
+        <label>Устройство</label>
+        <input type="text" id="battery-device" placeholder="Введите название устройства" required>
+
+        <label>Название АКБ</label>
+        <input type="text" id="battery-name" placeholder="Введите название аккумулятора" required>
+
+        <label>Напряжение</label>
+        <input type="number" id="battery-voltage" placeholder="Введите напряжения" required>
+
+        <label>Емкость </label>
+        <input type="number" id="battery-capacity" placeholder="Введите емкость" required>
+
+        <label>Срок службы</label>
+        <input type="text" id="battery-life" placeholder="Введите срок службы" required>
+
+        <button type="submit">Добавить</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-block">
+    <h2>Список устройств</h2>
+    <table id="devices-table">
+      <thead>
+        <tr>
+          <th>Название</th>
+          <th>Прошивка</th>
+          <th>Состояние</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="table-block">
+    <h2>Список аккумуляторов</h2>
+    <table id="batteries-table">
+      <thead>
+        <tr>
+          <th>Название</th>
+          <th>Напряжение</th>
+          <th>Eмкость</th>
+          <th>Срок службы</th>
+          <th>Устройство</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="static/script.js"></script>
+</body>
+
+</html>

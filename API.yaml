@@ -1,0 +1,212 @@
+openapi: 3.0.0
+info:
+  title: Battery Monitor API
+  version: 1.0.0
+  description: |
+    REST API для сервиса мониторинга устройств и аккумуляторов (АКБ).
+    API позволяет управлять устройствами и аккумуляторами,
+    а также создавать связи между ними.
+    При добавлении АКБ ID устройства указывается вручную.
+
+servers:
+  - url: http://localhost:8000
+    description: Локальный сервер разработки
+
+paths:
+  /devices:
+    get:
+      summary: Получить список устройств
+      responses:
+        '200':
+          description: Список устройств успешно получен
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+
+    post:
+      summary: Добавить новое устройство
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceCreate'
+      responses:
+        '201':
+          description: Устройство успешно создано
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+
+  /devices/{device_id}:
+    get:
+      summary: Получить устройство по ID
+      parameters:
+        - in: path
+          name: device_id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Информация об устройстве
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+        '404':
+          description: Устройство не найдено
+
+    delete:
+      summary: Удалить устройство
+      parameters:
+        - in: path
+          name: device_id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '204':
+          description: Устройство удалено
+
+  /batteries:
+    get:
+      summary: Получить список аккумуляторов
+      responses:
+        '200':
+          description: Список АКБ успешно получен
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Battery'
+
+    post:
+      summary: Добавить новый аккумулятор
+      description: |
+        Добавляет новый аккумулятор к устройству. 
+        Поле `device_id` указывается вручную (ID устройства, к которому будет подключён аккумулятор).
+        У одного устройства может быть не более 5 АКБ.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatteryCreate'
+      responses:
+        '201':
+          description: АКБ успешно создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Battery'
+        '400':
+          description: Устройство уже имеет 5 аккумуляторов или указан неверный ID устройства
+
+  /batteries/{battery_id}:
+    get:
+      summary: Получить аккумулятор по ID
+      parameters:
+        - in: path
+          name: battery_id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Информация об АКБ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Battery'
+        '404':
+          description: АКБ не найдена
+
+    delete:
+      summary: Удалить аккумулятор
+      parameters:
+        - in: path
+          name: battery_id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '204':
+          description: АКБ удалена
+
+components:
+  schemas:
+    Device:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          example: "Устройство 1"
+        firmware_version:
+          type: string
+          example: "1.0.3"
+        status:
+          type: string
+          enum: [on, off]
+          example: "on"
+
+    DeviceCreate:
+      type: object
+      required: [name, firmware_version, status]
+      properties:
+        name:
+          type: string
+        firmware_version:
+          type: string
+        status:
+          type: string
+          enum: [on, off]
+
+    Battery:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          example: "АКБ 1"
+        voltage:
+          type: number
+          format: float
+          example: 12.5
+        capacity:
+          type: integer
+          example: 100
+        lifetime:
+          type: string
+          example: "5 лет"
+        device_id:
+          type: integer
+          example: 1
+
+    BatteryCreate:
+      type: object
+      required: [name, voltage, capacity, lifetime, device_id]
+      properties:
+        name:
+          type: string
+          example: "АКБ 1"
+        voltage:
+          type: number
+          example: 12.5
+        capacity:
+          type: integer
+          example: 100
+        lifetime:
+          type: string
+          example: "5 лет"
+        device_id:
+          type: integer
+          example: 1
